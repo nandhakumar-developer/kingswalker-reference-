@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private enquiries and browser test artifacts
+/.data/
+/playwright-report/
+/test-results/
+!/.env.example

@@ -1,0 +1,35 @@
+:root {
+  --primary: #202B73;
+  --secondary: #982C36;
+  --gold: #C4A36A;
+  --copper: #B65C32;
+  --background: #FFFFFF;
+  --background-alt: #F6F4EF;
+  --surface: #FFFFFF;
+  --heading: #20232B;
+  --body-text: #626975;
+  --border: #E5E1D9;
+  --button-primary: #982C36;
+  --button-hover: #78202A;
+  --footer: #20232B;
+  --font-body: "Manrope Variable", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", Arial, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 350ms;
+  --duration-slow: 650ms;
+  --page-gutter: clamp(20px, 5.25vw, 80px);
+  --section-space: clamp(64px, 8vw, 124px);
+  --header-size: 88px;
+}
+
+@theme inline {
+  --color-brand: var(--primary);
+  --color-crimson: var(--secondary);
+  --color-gold: var(--gold);
+  --color-copper: var(--copper);
+  --color-pearl: var(--background-alt);
+  --color-ink: var(--heading);
+  --font-sans: var(--font-body);
+}
