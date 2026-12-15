@@ -2,34 +2,12 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { divisions, values } from "../lib/company";
 import { divisionIcons, principleIcons } from "./icons";
 import { Button, Photo } from "./primitives";
 
-const slideOrder = [3, 0, 1, 2] as const;
 const number = (index: number) => String(index + 1).padStart(2, "0");
-
-export function HeroCarousel() {
-  const [active, setActive] = useState(0);
-  const division = divisions[slideOrder[active]];
-  const move = (delta: number) => setActive(index => (index + delta + slideOrder.length) % slideOrder.length);
-
-  return <div className="hero-carousel" role="region" aria-label="Business division images" onKeyDown={e => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); move(e.key === "ArrowLeft" ? -1 : 1); }
-  }}>
-    <div className="hero-frame">
-      <Photo key={division.id} source={division} priority={active === 0} className="hero-image image-enter" />
-      <div className="image-tag" aria-live="polite"><span>{number(slideOrder[active])}</span><Link href={`/services#${division.id}`}>{division.title}<ArrowUpRight size={17} aria-hidden /></Link></div>
-    </div>
-    <div className="slide-controls">
-      <span className="slide-count">{number(active)} <i /> 04</span>
-      <div className="slide-dots" aria-label="Choose a slide">{slideOrder.map((id, index) => <button key={id} aria-label={divisions[id].title} aria-pressed={index === active} onClick={() => setActive(index)}><span /></button>)}</div>
-      <div className="slide-arrows"><button className="icon-button" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft size={19} /></button>
-      <button className="icon-button" aria-label="Next image" onClick={() => move(1)}><ArrowRight size={19} /></button></div>
-    </div>
-  </div>;
-}
 
 export function ServiceShowcase() {
   const [active, setActive] = useState(0);

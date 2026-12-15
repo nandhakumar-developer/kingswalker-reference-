@@ -2,7 +2,8 @@ import { ArrowDown, Globe2 } from "lucide-react";
 import { capabilities, principleIcons } from "./components/icons";
 import { Button, Eyebrow, Partnership, Photo } from "./components/primitives";
 import { Ecosystem } from "./components/ecosystem";
-import { HeroCarousel, Reveal, ServiceShowcase } from "./components/interactive";
+import { HeroVideo } from "./components/hero-video";
+import { Reveal, ServiceShowcase } from "./components/interactive";
 import { cargo, company, warehouse } from "./lib/company";
 import { pageMetadata } from "./lib/seo";
 
@@ -19,14 +20,14 @@ const principles = [
 
 export default function Home() {
   return <>
-    <section className="hero wrap">
-      <div className="hero-copy">
+    <section className="hero">
+      <div className="hero-inner wrap"><div className="hero-copy">
         <Eyebrow>Manufacturing · Supply · Global Trade</Eyebrow>
         <h1><span>Building Business.</span><em>Connecting the World.</em></h1>
         <p>{company.description}</p>
         <div className="actions"><Button href="/services">Explore Our Services</Button><Button href="/contact#enquiry" variant="outline">Become a Business Partner</Button></div>
-      </div>
-      <HeroCarousel />
+      </div></div>
+      <HeroVideo {...company.heroVideo} />
     </section>
     <section className="capabilities" aria-label="Business capabilities"><div className="wrap capability-grid">
       {capabilities.map(({ title, icon: Icon }) => <div key={title}><Icon size={27} strokeWidth={1.55} aria-hidden />{title}</div>)}

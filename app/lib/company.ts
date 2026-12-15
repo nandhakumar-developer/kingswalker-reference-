@@ -1,6 +1,7 @@
 export const company = {
   name: "Kings Walker",
   logo: "/media/emblem.webp",
+  heroVideo: { src: "/Industrial_manufacturing_and_tra%E2%80%A6_82cd0294.mp4", poster: "/media/industrial-hero-poster.webp" },
   statement: "Building Business. Connecting the World.",
   description: "Kings Walker brings manufacturing, essential supply, international trade and logistics together to support businesses and build lasting commercial partnerships.",
   vision: "To build a respected business that connects essential products, commercial opportunities and dependable partnerships.",

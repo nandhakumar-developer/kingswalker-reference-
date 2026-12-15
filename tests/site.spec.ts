@@ -16,9 +16,11 @@ for (const route of routes) {
     if (route === "/contact") await expect(page.getByRole("button", { name: "Submit Business Enquiry" })).toBeVisible();
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      const layout = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth,
+      await expect(async () => {
+        const layout = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth,
         outside: [...document.querySelectorAll("body *")].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).slice(0, 8).map(e => [e.tagName, e.className.toString()]) }));
-      expect(layout.scroll, `width ${width} — ${JSON.stringify(layout.outside)}`).toBeLessThanOrEqual(layout.viewport);
+        expect(layout.scroll, `width ${width} — ${JSON.stringify(layout.outside)}`).toBeLessThanOrEqual(layout.viewport);
+      }).toPass({ timeout: 3000 });
       if (width === 390 || width === 1440) {
         await page.evaluate(async () => {
           const images = Array.from(document.images);
@@ -40,14 +42,16 @@ for (const route of routes) {
   });
 }
 
-test("carousel, service selector, navigation, section index and FAQ", async ({ page }) => {
+test("hero video, service selector, navigation, section index and FAQ", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const hero = page.getByRole("region", { name: "Business division images" });
-  await hero.getByRole("button", { name: "Next image" }).click();
-  await expect(hero.getByRole("link")).toHaveText("Water Manufacturing & Supply");
-  await hero.getByRole("button", { name: "Next image" }).press("ArrowLeft");
-  await expect(hero.getByRole("link")).toHaveText("Logistics Services");
+  const video = page.locator(".hero video");
+  await expect(video).toHaveJSProperty("paused", true);
+  await expect(page.locator(".hero-media button")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(video).toHaveJSProperty("paused", false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(video).toHaveJSProperty("paused", true);
   const switcher = page.locator(".service-switcher");
   await switcher.getByRole("button", { name: /Fresh & Frozen/ }).focus();
   await expect(page.locator("#division-preview h3")).toContainText("Fresh & Frozen Food");
