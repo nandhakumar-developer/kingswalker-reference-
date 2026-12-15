@@ -1,8 +1,11 @@
-import { ArrowDown, Globe2 } from "lucide-react";
-import { capabilities, principleIcons } from "./components/icons";
+import { ArrowDown } from "lucide-react";
+import { principleIcons } from "./components/icons";
+import { CapabilityCarousel } from "./components/capability-carousel";
 import { Button, Eyebrow, Partnership, Photo } from "./components/primitives";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { Ecosystem } from "./components/ecosystem";
 import { HeroVideo } from "./components/hero-video";
+import { TradeMap } from "./components/trade-map";
 import { Reveal, ServiceShowcase } from "./components/interactive";
 import { cargo, company, warehouse } from "./lib/company";
 import { pageMetadata } from "./lib/seo";
@@ -21,31 +24,34 @@ const principles = [
 export default function Home() {
   return <>
     <section className="hero">
-      <div className="hero-inner wrap"><div className="hero-copy">
-        <Eyebrow>Manufacturing · Supply · Global Trade</Eyebrow>
-        <h1><span>Building Business.</span><em>Connecting the World.</em></h1>
-        <p>{company.description}</p>
-        <div className="actions"><Button href="/services">Explore Our Services</Button><Button href="/contact#enquiry" variant="outline">Become a Business Partner</Button></div>
-      </div></div>
+      <div className="hero-inner wrap">
+        <div className="hero-copy">
+          <Eyebrow>Manufacturing · Supply · Global Trade</Eyebrow>
+          <h1>
+            <span>Building Business.</span>
+            <em>Connecting the <span className="text-gold">World.</span></em>
+          </h1>
+          <p>{company.description}</p>
+          <div className="actions"><AnimatedButton href="/services" variant="outline">Our Services</AnimatedButton><AnimatedButton href="/contact#enquiry" variant="gold">Partner With Us</AnimatedButton></div>
+        </div>
+      </div>
       <HeroVideo {...company.heroVideo} />
     </section>
-    <section className="capabilities" aria-label="Business capabilities"><div className="wrap capability-grid">
-      {capabilities.map(({ title, icon: Icon }) => <div key={title}><Icon size={27} strokeWidth={1.55} aria-hidden />{title}</div>)}
-    </div></section>
+    <CapabilityCarousel />
     <section className="wrap section" id="divisions">
-      <Reveal><div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h2>Four Divisions.<br /><em>One Business Vision.</em></h2></div><p>Explore the products and services behind Kings Walker’s work with commercial buyers and partners.</p></div></Reveal>
+      <Reveal><div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h2>Four Divisions.<br /><em>One Business Vision.</em></h2></div></div></Reveal>
       <ServiceShowcase />
     </section>
     <section className="pearl section"><div className="wrap editorial">
       <div className="layered"><Photo source={warehouse} className="layer-main" /><Photo source={cargo} className="layer-detail" /></div>
       <Reveal><div className="editorial-copy"><Eyebrow>About Kings Walker</Eyebrow><h2>Built on Trust.<br /><em>Driven by Excellence.</em></h2><p>Kings Walker is a diversified B2B business focused on manufacturing, supply, international trade and logistics. Our approach is centred on understanding business requirements and building dependable commercial relationships.</p><Button href="/about" variant="outline">Discover Kings Walker</Button></div></Reveal>
     </div></section>
-    <section className="wrap section ecosystem-section">
+    <section className="wrap section ecosystem-section ecosystem-home">
       <Reveal><div><Eyebrow>How we work together</Eyebrow><h2>A connected business.</h2><p>Essential products, trade and logistics come together under one business.</p></div></Reveal><Ecosystem />
     </section>
     <section className="world section"><div className="wrap world-inner">
       <div><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor" variant="light-text">Explore International Trade</Button></div>
-      <div className="map" role="img" aria-label="Conceptual world map"><Globe2 size={32} strokeWidth={1.2} aria-hidden /></div>
+      <TradeMap />
     </div></section>
     <section className="wrap section">
       <Reveal><div className="section-head"><div><Eyebrow>Our approach</Eyebrow><h2>Why Kings Walker.</h2></div><a className="jump-link" href="#partnership">Work with us <ArrowDown size={17} aria-hidden /></a></div></Reveal>

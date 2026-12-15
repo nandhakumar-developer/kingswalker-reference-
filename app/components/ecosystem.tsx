@@ -9,7 +9,13 @@ export function Ecosystem() {
     <span className="ecosystem-core">Kings Walker</span>
     {divisions.map((d, i) => {
       const Icon = divisionIcons[i];
-      return <Link className={`ecosystem-node node-${d.id}`} key={d.id} href={`/services#${d.id}`}><Icon size={22} strokeWidth={1.6} aria-hidden />{d.short}<ArrowUpRight size={15} aria-hidden /></Link>;
+      return (
+        <Link className={`ecosystem-node node-${d.id}`} key={d.id} href={`/services#${d.id}`}>
+          <Icon size={22} strokeWidth={1.6} aria-hidden />
+          <span className="ecosystem-label">{d.short}</span>
+          <span className="ecosystem-arrow" aria-hidden="true"><ArrowUpRight size={15} /></span>
+        </Link>
+      );
     })}
   </div>;
 }

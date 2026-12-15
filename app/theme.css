@@ -16,22 +16,43 @@
   --button-primary: var(--gold);
   --button-hover: #DBBA73;
   --footer: var(--primary);
-  --font-body: "Manrope Variable", Arial, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", Arial, sans-serif;
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter Variable", Arial, sans-serif;
+  --font-display: "Manrope Variable", Arial, sans-serif;
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-normal: 350ms;
   --duration-slow: 650ms;
   --page-gutter: clamp(20px, 5.25vw, 80px);
   --section-space: clamp(64px, 8vw, 124px);
-  --header-size: 88px;
+  --header-size: 62px;
 }
 
 @theme inline {
   --color-brand: var(--primary);
   --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-pearl: var(--background-alt);
   --color-ink: var(--heading);
   --font-sans: var(--font-body);
+
+  /* shadcn/ui tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--heading);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--heading);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--heading);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--on-primary);
+  --color-secondary: var(--background-alt);
+  --color-secondary-foreground: var(--primary);
+  --color-muted: var(--background-alt);
+  --color-muted-foreground: var(--body-text);
+  --color-accent: var(--background-alt);
+  --color-accent-foreground: var(--primary);
+  --color-destructive: #b3261e;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--gold);
 }

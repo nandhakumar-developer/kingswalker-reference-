@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
-import "@fontsource/cormorant-garamond/latin-600-italic.css";
 import "./globals.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";

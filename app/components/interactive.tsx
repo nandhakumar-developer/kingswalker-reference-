@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { divisions, values } from "../lib/company";
 import { divisionIcons, principleIcons } from "./icons";
-import { Button, Photo } from "./primitives";
+import { Photo } from "./primitives";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -18,13 +19,30 @@ export function ServiceShowcase() {
         const Icon = divisionIcons[index];
         return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === "mouse") setActive(index); }}>
           <span className="index-number">{number(index)}</span><Icon strokeWidth={1.55} size={23} aria-hidden />
-          <strong>{index === 1 ? "Fresh & Frozen Food" : item.title}</strong><ArrowUpRight size={18} aria-hidden />
+          <strong>{index === 1 ? "Fresh & Frozen Food" : item.title}</strong>
+          <span className="division-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
         </button>;
       })}
     </div>
     <div id="division-preview" className="division-preview">
-      <Photo key={division.id} source={division} className="division-image image-enter" />
-      <div className="division-caption"><h3>{division.title}</h3><p>{division.description}</p><Button href={`/services#${division.id}`} variant="light-text">Explore Service</Button></div>
+      <div className="division-media">
+        {divisions.map((item, index) => (
+          <div key={item.id} className="division-slide" aria-hidden={active !== index}>
+            <Photo source={item} className="division-photo" />
+          </div>
+        ))}
+      </div>
+      <div className="division-caption">
+        <div aria-live="polite" aria-atomic="true">
+          <div key={division.id} className="division-copy">
+            <h3>{division.title}</h3>
+            <p>{division.description}</p>
+          </div>
+        </div>
+        <AnimatedButton href={`/services#${division.id}`} size="sm">
+          Explore Service
+        </AnimatedButton>
+      </div>
     </div>
   </div>;
 }
