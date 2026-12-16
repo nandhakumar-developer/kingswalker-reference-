@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
+import "@fontsource/cinzel/latin-700.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Header } from "./components/header";

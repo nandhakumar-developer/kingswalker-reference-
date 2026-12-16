@@ -51,7 +51,7 @@ export default function Home() {
       <Reveal><div><Eyebrow>How we work together</Eyebrow><h2>A connected business.</h2><p>Essential products, trade and logistics come together under one business.</p></div></Reveal><Ecosystem outward />
     </section>
     <section className="world section"><div className="wrap world-inner">
-      <div data-reveal="text"><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore International Trade</Button></div>
+      <div data-reveal="text"><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore Trade</Button></div>
       <TradeMap />
     </div></section>
     <section className="wrap section">
