@@ -10,7 +10,7 @@ export function CapabilityCarousel() {
 
   return (
     <section className="capabilities" aria-label="Business capabilities">
-      <div className="capability-window">
+      <div className="capability-window" data-reveal="card">
         <div className="capability-track">
           <ul className="capability-items">{items}</ul>
           <ul className="capability-items" aria-hidden="true">{items}</ul>

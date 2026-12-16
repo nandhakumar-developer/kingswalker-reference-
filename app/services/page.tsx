@@ -18,15 +18,15 @@ const questions = [
 export default function Services() {
   return <>
     <section className="wrap inner-hero services-hero">
-      <div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h1>Integrated Solutions.<br /><em>Built for Business.</em></h1></div><p>Explore manufacturing, wholesale supply, commercial trading and logistics through four divisions serving business enquiries.</p></div>
-      <Photo source={cargo} className="services-banner image-enter" priority wide />
+      <div className="section-head" data-reveal="text"><div><Eyebrow>Our business divisions</Eyebrow><h1>Integrated Solutions.<br /><em>Built for Business.</em></h1></div><p>Explore manufacturing, wholesale supply, commercial trading and logistics through four divisions serving business enquiries.</p></div>
+      <Photo source={cargo} className="services-banner" priority wide reveal />
     </section>
     <ServiceIndex />
     {divisions.map((d, i) => {
       const Icon = divisionIcons[i];
       return <section id={d.id} className={`section service-detail detail-${d.id}`} key={d.id}>
         <div className="wrap editorial">
-          <Photo source={d} className="service-photo" wide={i === 3} />
+          <Photo source={d} className="service-photo" reveal wide={i === 3} />
           <Reveal><div className="editorial-copy"><Eyebrow>Division 0{i + 1}</Eyebrow><Icon size={33} strokeWidth={1.5} aria-hidden /><h2>{d.title}</h2><p>{d.description}</p>
             <ul className="offerings">{d.offerings.map((o, j) => <li key={o}><span>0{j + 1}</span>{o}</li>)}</ul>
             <Button href={`/contact?service=${d.id}#enquiry`}>{d.cta}</Button>
@@ -34,8 +34,8 @@ export default function Services() {
         </div>
       </section>;
     })}
-    <section className="pearl section"><div className="wrap faq-layout"><div><Eyebrow>Before you enquire</Eyebrow><h2>Business FAQs.</h2><p>For specifications and commercial terms, share your requirements with our team.</p><Button href="/contact#enquiry" variant="outline">Make an Enquiry</Button></div>
-      <div>{questions.map(([question, answer]) => <details className="faq" key={question}><summary>{question}<Plus size={21} aria-hidden /></summary><p>{answer}</p></details>)}</div>
+    <section className="pearl section"><div className="wrap faq-layout"><div data-reveal="text"><Eyebrow>Before you enquire</Eyebrow><h2>Business FAQs.</h2><p>For specifications and commercial terms, share your requirements with our team.</p><Button href="/contact#enquiry" variant="outline">Make an Enquiry</Button></div>
+      <div>{questions.map(([question, answer]) => <details className="faq" data-reveal="card" key={question}><summary>{question}<Plus size={21} aria-hidden /></summary><p>{answer}</p></details>)}</div>
     </div></section>
     <Partnership />
     <JsonLd data={{ "@context": "https://schema.org", "@graph": divisions.map(d => ({ "@type": "Service", name: d.title, description: d.description, provider: { "@type": "Organization", name: company.name }, ...(siteUrl && { url: `${siteUrl}/services#${d.id}` }) })) }} />

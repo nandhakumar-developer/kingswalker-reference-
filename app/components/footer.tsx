@@ -7,7 +7,7 @@ import { Brand } from "./primitives";
 export function Footer() {
   const { email, phone, address } = company.contact;
   return <footer className="footer"><div className="wrap">
-    <div className="footer-grid">
+    <div className="footer-grid" data-reveal="card">
       <div><Brand /><p>Manufacturing, essential supply, international trade and logistics for business customers.</p></div>
       <div><h2>Explore</h2>{navigation.map(n => <Link key={n.href} href={n.href}>{n.label}</Link>)}</div>
       <div><h2>Business divisions</h2>{divisions.map(d => <Link key={d.id} href={`/services#${d.id}`}>{d.title}</Link>)}</div>
@@ -16,6 +16,6 @@ export function Footer() {
         {company.social.map(s => <a href={s.url} key={s.url}>{s.label}</a>)}
       </div>
     </div>
-    <div className="footer-bottom"><span>© <CopyrightYear /> Kings Walker</span><Link href="/contact#privacy">Enquiry privacy</Link></div>
+    <div className="footer-bottom" data-reveal="card"><span>© <CopyrightYear /> Kings Walker</span><Link href="/contact#privacy">Enquiry privacy</Link></div>
   </div></footer>;
 }

@@ -11,7 +11,7 @@ const outwardRoutes = [
 ];
 
 export function Ecosystem({ outward = false }: { outward?: boolean }) {
-  return <div className="ecosystem">
+  return <div className="ecosystem" data-reveal="media">
     <svg viewBox="0 0 720 300" preserveAspectRatio="none" aria-hidden="true">
       <path d="M120 58H245L360 150 475 58H600M120 242H245L360 150 475 242H600" />
       {outward && outwardRoutes.map((route) => (

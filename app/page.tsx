@@ -25,7 +25,7 @@ export default function Home() {
   return <>
     <section className="hero">
       <div className="hero-inner wrap">
-        <div className="hero-copy">
+        <div className="hero-copy" data-reveal="text">
           <Eyebrow>Manufacturing · Supply · Global Trade</Eyebrow>
           <h1>
             <span>Building Business.</span>
@@ -44,19 +44,19 @@ export default function Home() {
       } />
     </section>
     <section className="pearl section"><div className="wrap editorial">
-      <div className="layered"><Photo source={warehouse} className="layer-main" /><Photo source={cargo} className="layer-detail" /></div>
+      <div className="layered" data-reveal="media"><Photo source={warehouse} className="layer-main" /><Photo source={cargo} className="layer-detail" /></div>
       <Reveal><div className="editorial-copy"><Eyebrow>About Kings Walker</Eyebrow><h2>Built on Trust.<br /><em>Driven by Excellence.</em></h2><p>Kings Walker is a diversified B2B business focused on manufacturing, supply, international trade and logistics. Our approach is centred on understanding business requirements and building dependable commercial relationships.</p><Button href="/about" variant="outline">Discover Kings Walker</Button></div></Reveal>
     </div></section>
     <section className="wrap section ecosystem-section ecosystem-home">
       <Reveal><div><Eyebrow>How we work together</Eyebrow><h2>A connected business.</h2><p>Essential products, trade and logistics come together under one business.</p></div></Reveal><Ecosystem outward />
     </section>
     <section className="world section"><div className="wrap world-inner">
-      <div><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore International Trade</Button></div>
+      <div data-reveal="text"><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore International Trade</Button></div>
       <TradeMap />
     </div></section>
     <section className="wrap section">
       <Reveal><div className="section-head"><div><Eyebrow>Our approach</Eyebrow><h2>Why Kings Walker.</h2></div><a className="jump-link" href="#partnership">Work with us <ArrowDown size={17} aria-hidden /></a></div></Reveal>
-      <div className="bento">{principles.map(([title, body], index) => { const Icon = principleIcons[index]; return <article key={title}><Icon size={29} strokeWidth={1.5} aria-hidden /><div><h3>{title}</h3><p>{body}</p></div></article>; })}</div>
+      <div className="bento">{principles.map(([title, body], index) => { const Icon = principleIcons[index]; return <article key={title} data-reveal="card"><Icon size={29} strokeWidth={1.5} aria-hidden /><div><h3>{title}</h3><p>{body}</p></div></article>; })}</div>
     </section>
     <div id="partnership"><Partnership /></div>
   </>;

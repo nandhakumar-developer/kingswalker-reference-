@@ -13,7 +13,7 @@ const india = locations.find(({ name }) => name === "India")!;
 
 export function TradeMap() {
   return (
-    <div className="trade-map">
+    <div className="trade-map" data-reveal="media">
       <h3>Explore the trade map</h3>
       <div
         className="trade-map-canvas"

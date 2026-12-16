@@ -50,7 +50,7 @@ export function ContactForm({ initialService }: { initialService: string }) {
 
   if (receipt) return <div ref={result} tabIndex={-1} className="form-success"><CheckCircle2 size={40} strokeWidth={1.5} aria-hidden /><h2>Enquiry received.</h2><p>Your business enquiry has been securely recorded.</p><p className="receipt">Reference {receipt}</p><button type="button" className="button outline" onClick={() => setReceipt("")}>Submit another enquiry</button></div>;
 
-  return <form className="enquiry-form" id="enquiry" onSubmit={submit} noValidate aria-busy={busy}>
+  return <form className="enquiry-form" id="enquiry" data-reveal="card" onSubmit={submit} noValidate aria-busy={busy}>
     <h2>Business enquiry</h2><p>All fields are required.</p>
     <div className="form-grid">
       {fields.map(field => <div className="field" key={field.key}><label htmlFor={field.key}>{field.label}</label><input {...fieldProps(field.key)} type={field.type} autoComplete={field.auto} maxLength={field.max} placeholder={field.placeholder} />{feedback(field.key)}</div>)}

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedButton } from "@/components/ui/animated-button";
@@ -16,7 +15,7 @@ export function ServiceShowcase({ heading }: { heading: React.ReactNode }) {
   return <div className="service-showcase">
     <div>
       {heading}
-      <div className="service-switcher" aria-label="Choose a division">
+      <div className="service-switcher" data-reveal="card" aria-label="Choose a division">
         {divisions.map((item, index) => {
           const Icon = divisionIcons[index];
           return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === "mouse") setActive(index); }}>
@@ -27,7 +26,7 @@ export function ServiceShowcase({ heading }: { heading: React.ReactNode }) {
         })}
       </div>
     </div>
-    <div id="division-preview" className="division-preview">
+    <div id="division-preview" className="division-preview" data-reveal="media">
       <div className="division-media">
         {divisions.map((item, index) => (
           <div key={item.id} className="division-slide" aria-hidden={active !== index}>
@@ -73,12 +72,11 @@ export function Values() {
   const [active, setActive] = useState(0);
   const Icon = principleIcons[active];
   return <div className="values-layout">
-    <div className="value-preview" aria-live="polite"><Icon size={40} strokeWidth={1.4} aria-hidden /><h3>{values[active].title}</h3><p>{values[active].text}</p></div>
-    <div className="value-list">{values.map((v, i) => <button key={v.title} aria-pressed={active === i} onClick={() => setActive(i)}><span>{number(i)}</span>{v.title}<ArrowUpRight size={20} aria-hidden /></button>)}</div>
+    <div className="value-preview" data-reveal="card" aria-live="polite"><Icon size={40} strokeWidth={1.4} aria-hidden /><h3>{values[active].title}</h3><p>{values[active].text}</p></div>
+    <div className="value-list" data-reveal="card">{values.map((v, i) => <button key={v.title} aria-pressed={active === i} onClick={() => setActive(i)}><span>{number(i)}</span>{v.title}<ArrowUpRight size={20} aria-hidden /></button>)}</div>
   </div>;
 }
 
 export function Reveal({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion();
-  return <motion.div initial={false} whileInView={reduced ? undefined : { y: [12, 0] }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
+  return <div data-reveal="text">{children}</div>;
 }
