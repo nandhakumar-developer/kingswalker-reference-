@@ -43,7 +43,7 @@ export default function Home() {
         <Reveal><div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h2>Four Divisions.<br /><em>One Business Vision.</em></h2></div></div></Reveal>
       } />
     </section>
-    <section className="pearl section"><div className="wrap editorial">
+    <section className="pearl section about-home"><div className="wrap editorial">
       <div className="layered" data-reveal="media"><Photo source={warehouse} className="layer-main" /><Photo source={cargo} className="layer-detail" /></div>
       <Reveal><div className="editorial-copy"><Eyebrow>About Kings Walker</Eyebrow><h2>Built on Trust.<br /><em>Driven by Excellence.</em></h2><p>Kings Walker is a diversified B2B business focused on manufacturing, supply, international trade and logistics. Our approach is centred on understanding business requirements and building dependable commercial relationships.</p><Button href="/about" variant="outline">Discover Kings Walker</Button></div></Reveal>
     </div></section>
