@@ -39,18 +39,19 @@ export default function Home() {
     </section>
     <CapabilityCarousel />
     <section className="wrap section" id="divisions">
-      <Reveal><div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h2>Four Divisions.<br /><em>One Business Vision.</em></h2></div></div></Reveal>
-      <ServiceShowcase />
+      <ServiceShowcase heading={
+        <Reveal><div className="section-head"><div><Eyebrow>Our business divisions</Eyebrow><h2>Four Divisions.<br /><em>One Business Vision.</em></h2></div></div></Reveal>
+      } />
     </section>
     <section className="pearl section"><div className="wrap editorial">
       <div className="layered"><Photo source={warehouse} className="layer-main" /><Photo source={cargo} className="layer-detail" /></div>
       <Reveal><div className="editorial-copy"><Eyebrow>About Kings Walker</Eyebrow><h2>Built on Trust.<br /><em>Driven by Excellence.</em></h2><p>Kings Walker is a diversified B2B business focused on manufacturing, supply, international trade and logistics. Our approach is centred on understanding business requirements and building dependable commercial relationships.</p><Button href="/about" variant="outline">Discover Kings Walker</Button></div></Reveal>
     </div></section>
     <section className="wrap section ecosystem-section ecosystem-home">
-      <Reveal><div><Eyebrow>How we work together</Eyebrow><h2>A connected business.</h2><p>Essential products, trade and logistics come together under one business.</p></div></Reveal><Ecosystem />
+      <Reveal><div><Eyebrow>How we work together</Eyebrow><h2>A connected business.</h2><p>Essential products, trade and logistics come together under one business.</p></div></Reveal><Ecosystem outward />
     </section>
     <section className="world section"><div className="wrap world-inner">
-      <div><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor" variant="light-text">Explore International Trade</Button></div>
+      <div><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore International Trade</Button></div>
       <TradeMap />
     </div></section>
     <section className="wrap section">

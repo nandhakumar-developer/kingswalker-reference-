@@ -10,19 +10,22 @@ import { Photo } from "./primitives";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
-export function ServiceShowcase() {
+export function ServiceShowcase({ heading }: { heading: React.ReactNode }) {
   const [active, setActive] = useState(0);
   const division = divisions[active];
   return <div className="service-showcase">
-    <div className="service-switcher" aria-label="Choose a division">
-      {divisions.map((item, index) => {
-        const Icon = divisionIcons[index];
-        return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === "mouse") setActive(index); }}>
-          <span className="index-number">{number(index)}</span><Icon strokeWidth={1.55} size={23} aria-hidden />
-          <strong>{index === 1 ? "Fresh & Frozen Food" : item.title}</strong>
-          <span className="division-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
-        </button>;
-      })}
+    <div>
+      {heading}
+      <div className="service-switcher" aria-label="Choose a division">
+        {divisions.map((item, index) => {
+          const Icon = divisionIcons[index];
+          return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === "mouse") setActive(index); }}>
+            <span className="index-number">{number(index)}</span><Icon strokeWidth={1.55} size={23} aria-hidden />
+            <strong>{index === 1 ? "Fresh & Frozen Food" : item.title}</strong>
+            <span className="division-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
+          </button>;
+        })}
+      </div>
     </div>
     <div id="division-preview" className="division-preview">
       <div className="division-media">
