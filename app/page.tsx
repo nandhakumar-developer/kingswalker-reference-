@@ -54,9 +54,19 @@ export default function Home() {
       <div data-reveal="text"><Eyebrow>International business</Eyebrow><h2>Business Without <em>Borders.</em></h2><p>Connecting manufacturing, supply, trade and logistics through a business-first approach.</p><Button href="/services#liquor">Explore Trade</Button></div>
       <TradeMap />
     </div></section>
-    <section className="wrap section">
-      <Reveal><div className="section-head"><div><Eyebrow>Our approach</Eyebrow><h2>Why Kings Walker.</h2></div><a className="jump-link" href="#partnership">Work with us <ArrowDown size={17} aria-hidden /></a></div></Reveal>
-      <div className="bento">{principles.map(([title, body], index) => { const Icon = principleIcons[index]; return <article key={title} data-reveal="card"><Icon size={29} strokeWidth={1.5} aria-hidden /><div><h3>{title}</h3><p>{body}</p></div></article>; })}</div>
+    <section className="section approach">
+      <div className="wrap">
+        <Reveal><div className="section-head"><div><Eyebrow>Our approach</Eyebrow><h2>Why Kings Walker.</h2></div><a className="jump-link" href="#partnership">Work with us <ArrowDown size={17} aria-hidden /></a></div></Reveal>
+        <div className="bento">
+          {principles.map(([title, body], index) => {
+            const Icon = principleIcons[index];
+            return <article key={title} data-reveal="card" data-reveal-repeat={index > 0 ? "" : undefined}>
+              <Icon size={29} strokeWidth={1.5} aria-hidden />
+              <div><h3>{title}</h3><p>{body}</p></div>
+            </article>;
+          })}
+        </div>
+      </div>
     </section>
     <div id="partnership"><Partnership /></div>
   </>;

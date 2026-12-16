@@ -10,8 +10,9 @@ function reveal(element: Element) {
   const isMedia = type === "media";
   const isText = type === "text";
 
+  let animation: Animation | undefined;
   if (!element.matches(":focus-within")) {
-    element.animate([
+    animation = element.animate([
       { opacity: isMedia ? .84 : isText ? .8 : .78, translate: isMedia ? "none" : isText ? "0 6px" : "0 8px" },
       { opacity: 1, translate: isMedia ? "none" : "0 0" },
     ], {
@@ -32,6 +33,7 @@ function reveal(element: Element) {
       });
     });
   }
+  return animation;
 }
 
 export function ScrollReveals() {
@@ -62,12 +64,27 @@ export function ScrollReveals() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const revealed = new WeakSet<Element>();
+    const repeatAnimations = new WeakMap<Element, Animation>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        revealed.add(entry.target);
-        observer.unobserve(entry.target);
-        if (!reducedMotion.matches) reveal(entry.target);
+        const element = entry.target;
+        const repeats = element.hasAttribute("data-reveal-repeat");
+        if (!repeats) {
+          revealed.add(element);
+          observer.unobserve(element);
+        }
+        if (reducedMotion.matches) continue;
+
+        const cachedAnimation = repeatAnimations.get(element);
+        if (cachedAnimation) {
+          if (element.matches(":focus-within")) continue;
+          cachedAnimation.currentTime = 0;
+          cachedAnimation.play();
+        } else {
+          const animation = reveal(element);
+          if (repeats && animation) repeatAnimations.set(element, animation);
+        }
       }
     }, { rootMargin: "0px 0px -28px", threshold: 0 });
 
