@@ -25,7 +25,7 @@ export default function Home() {
   return <>
     <section className="hero">
       <div className="hero-inner wrap">
-        <div className="hero-copy" data-reveal="text">
+        <div className="hero-copy">
           <Eyebrow>Manufacturing · Supply · Global Trade</Eyebrow>
           <h1>
             <span>Building Business.</span>

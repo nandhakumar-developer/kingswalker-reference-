@@ -1,10 +1,30 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import Lenis from "lenis";
 
 export function ScrollReveals() {
-  const pathname = usePathname();
+  useEffect(() => {
+    const smoothWheel = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let lenis: Lenis | undefined;
+    const update = () => {
+      lenis?.destroy();
+      lenis = smoothWheel.matches ? new Lenis({
+        autoRaf: true,
+        lerp: 0.11,
+        allowNestedScroll: true,
+        prevent: (node) => node.matches("dialog"),
+        stopInertiaOnNavigate: true,
+      }) : undefined;
+    };
+
+    update();
+    smoothWheel.addEventListener("change", update);
+    return () => {
+      smoothWheel.removeEventListener("change", update);
+      lenis?.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -39,7 +59,7 @@ export function ScrollReveals() {
       observer.disconnect();
       additions.disconnect();
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

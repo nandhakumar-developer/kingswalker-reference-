@@ -18,7 +18,7 @@ export function ServiceShowcase({ heading }: { heading: React.ReactNode }) {
       <div className="service-switcher" data-reveal="card" aria-label="Choose a division">
         {divisions.map((item, index) => {
           const Icon = divisionIcons[index];
-          return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === "mouse") setActive(index); }}>
+          return <button key={item.id} aria-pressed={active === index} aria-controls="division-preview" onFocus={() => setActive(index)} onClick={() => setActive(index)} onPointerMove={event => { if (event.pointerType === "mouse" && active !== index) setActive(index); }}>
             <span className="index-number">{number(index)}</span><Icon strokeWidth={1.55} size={23} aria-hidden />
             <strong>{index === 1 ? "Fresh & Frozen Food" : item.title}</strong>
             <span className="division-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
